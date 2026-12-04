@@ -1050,6 +1050,12 @@ def build_layer2_overlays(light: bool, layout: dict[str, float]) -> tuple[str, s
     return "\n".join(css_parts), "\n".join(bg_parts), "\n".join(fg_parts)
 
 
+def format_visitors_label(count_text: str = "0 visitors") -> tuple[str, int]:
+    """Return the visitor label and matching badge background width."""
+    bg_w = 23 + math.ceil(len(count_text) * 6.4)
+    return count_text, bg_w
+
+
 def read_existing_stats(path: Path) -> tuple[str, str]:
     """Preserve live repository & contribution counts synced by GitHub Actions."""
     repos, contribs = "7", "157"
@@ -1117,13 +1123,26 @@ def build_svg(
         text_primary = "#1f2328"
         text_secondary = "#57606a"
         text_label = "#6e7781"
+        visitor_bg = "#f5f4f1"
+        visitor_bg_opacity = "0.82"
+        visitor_stroke = "#9aa880"
+        visitor_dot = "#5c6943"
+        visitor_text = "#262523"
+        visitor_text_opacity = "0.85"
     else:
         card_bg = "#0d1014"
         stroke = "#262a33"
         text_primary = "#f3f4f6"
         text_secondary = "#8b949e"
         text_label = "#6e7681"
+        visitor_bg = "#1a1917"
+        visitor_bg_opacity = "0.78"
+        visitor_stroke = "#343c2e"
+        visitor_dot = "#daba98"
+        visitor_text = "#f2ebe0"
+        visitor_text_opacity = "0.88"
 
+    visitors_label, visitors_bg_w = format_visitors_label("0 visitors")
     bg_block = (layer2_bg_svg + "\n") if layer2_bg_svg else ""
 
     return (
@@ -1160,6 +1179,12 @@ def build_svg(
         + layer2_fg_svg
         + "\n"
         f"    </g>\n"
+        f"  </g>\n\n"
+        f"  <!-- Bottom-left grass visitor counter -->\n"
+        f"  <g>\n"
+        f'    <rect id="stat-visitors-bg" x="14" y="311" width="{visitors_bg_w}" height="18" rx="2" fill="{visitor_bg}" fill-opacity="{visitor_bg_opacity}" stroke="{visitor_stroke}" stroke-width="1"/>\n'
+        f'    <rect x="21" y="319" width="3" height="3" fill="{visitor_dot}" shape-rendering="crispEdges"/>\n'
+        f'    <text id="stat-visitors" x="29" y="323.5" fill="{visitor_text}" fill-opacity="{visitor_text_opacity}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.04em">{visitors_label}</text>\n'
         f"  </g>\n\n"
         f'  <line x1="1" y1="337.5" x2="847" y2="337.5" stroke="{stroke}"/>\n\n'
         f"  <!-- Identity split -->\n"

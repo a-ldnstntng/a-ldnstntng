@@ -1,0 +1,8 @@
+name = "ali-readme-visitors"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ali-readme-visitors"
+database_id = "799322a5-0fd0-458c-8f9d-1d7dce6e99c1"

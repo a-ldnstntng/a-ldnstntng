@@ -197,6 +197,13 @@
     </g>
   </g>
 
+  <!-- Bottom-left grass visitor counter -->
+  <g>
+    <rect id="stat-visitors-bg" x="14" y="311" width="87" height="18" rx="2" fill="#1a1917" fill-opacity="0.78" stroke="#343c2e" stroke-width="1"/>
+    <rect x="21" y="319" width="3" height="3" fill="#daba98" shape-rendering="crispEdges"/>
+    <text id="stat-visitors" x="29" y="323.5" fill="#f2ebe0" fill-opacity="0.88" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.04em">0 visitors</text>
+  </g>
+
   <line x1="1" y1="337.5" x2="847" y2="337.5" stroke="#262a33"/>
 
   <!-- Identity split -->

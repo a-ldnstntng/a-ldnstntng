@@ -1,8 +1,8 @@
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img src="./assets/hero-dark.svg" width="100%" alt="ali tanting" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://ali-readme-visitors.andreiladines1901.workers.dev/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://ali-readme-visitors.andreiladines1901.workers.dev/hero-light.svg" />
+    <img src="https://ali-readme-visitors.andreiladines1901.workers.dev/hero-dark.svg" width="100%" alt="ali tanting" />
   </picture>
 </p>
 
