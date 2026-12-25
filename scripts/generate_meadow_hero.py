@@ -26,7 +26,7 @@ SCALE = 3
 BANNER_W = BW * SCALE  # 846
 BANNER_H = BH * SCALE  # 300
 SVG_W = 848
-SVG_H = 518  # 452 + (300 - 234)
+SVG_H = 482  # 518 - 36 (top bar removed)
 
 NUM_FRAMES = 12
 FRAME_DURATION = 0.4
@@ -1144,33 +1144,24 @@ def build_svg(
 
     visitors_label, visitors_bg_w = format_visitors_label("0 visitors")
     bg_block = (layer2_bg_svg + "\n") if layer2_bg_svg else ""
+    banner_right = 1 + BANNER_W
+    banner_bottom = 1 + BANNER_H
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SVG_W}" height="{SVG_H}" viewBox="0 0 {SVG_W} {SVG_H}" fill="none">\n'
         f"  <defs>\n"
         f'    <clipPath id="banner-clip">\n'
-        f'      <rect x="1" y="37" width="{BANNER_W}" height="{BANNER_H}"/>\n'
+        f'      <path d="M 2.5 1 H {banner_right - 1.5} A 1.5 1.5 0 0 1 {banner_right} 2.5 V {banner_bottom} H 1 V 2.5 A 1.5 1.5 0 0 1 2.5 1 Z"/>\n'
         f"    </clipPath>\n"
         f"    <style>\n"
         f"{css_rules}\n"
         f"    </style>\n"
         f"  </defs>\n\n"
-        f'  <rect x="0.5" y="0.5" width="{SVG_W - 1}" height="{SVG_H - 1}" rx="2" fill="{card_bg}" stroke="{stroke}"/>\n\n'
-        f"  <!-- Top bar -->\n"
-        f'  <text x="16" y="23" fill="{text_primary}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">ali tanting</text>\n'
-        f'  <g shape-rendering="crispEdges">\n'
-        f'    <rect x="105" y="14" width="3" height="3" fill="#eab308"/>\n'
-        f'    <rect x="110" y="14" width="3" height="3" fill="#52525b"/>\n'
-        f'    <rect x="105" y="19" width="3" height="3" fill="#52525b"/>\n'
-        f'    <rect x="110" y="19" width="3" height="3" fill="#facc15"/>\n'
-        f"  </g>\n"
-        f'  <text x="121" y="23" fill="{text_secondary}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.08em">BUILDING</text>\n'
-        f'  <text x="832" y="23" text-anchor="end" fill="{text_secondary}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">github.com/a-ldnstntng</text>\n\n'
-        f'  <line x1="1" y1="36.5" x2="847" y2="36.5" stroke="{stroke}"/>\n\n'
+        f'  <rect x="0.5" y="0.5" width="{SVG_W - 1}" height="{SVG_H - 1}" rx="2" fill="{card_bg}"/>\n\n'
         f"  <!-- Animated 4x4 Bayer-dithered sleeping chibi meadow scene -->\n"
         f'  <g clip-path="url(#banner-clip)" shape-rendering="crispEdges">\n'
-        f'    <rect x="1" y="37" width="{BANNER_W}" height="{BANNER_H}" fill="{bg_hex}"/>\n'
-        f'    <g transform="translate(1,37) scale({SCALE})">\n'
+        f'    <rect x="1" y="1" width="{BANNER_W}" height="{BANNER_H}" fill="{bg_hex}"/>\n'
+        f'    <g transform="translate(1,1) scale({SCALE})">\n'
         + bg_block
         + "\n".join(base_paths)
         + "\n"
@@ -1182,28 +1173,29 @@ def build_svg(
         f"  </g>\n\n"
         f"  <!-- Bottom-left grass visitor counter -->\n"
         f"  <g>\n"
-        f'    <rect id="stat-visitors-bg" x="14" y="311" width="{visitors_bg_w}" height="18" rx="2" fill="{visitor_bg}" fill-opacity="{visitor_bg_opacity}" stroke="{visitor_stroke}" stroke-width="1"/>\n'
-        f'    <rect x="21" y="319" width="3" height="3" fill="{visitor_dot}" shape-rendering="crispEdges"/>\n'
-        f'    <text id="stat-visitors" x="29" y="323.5" fill="{visitor_text}" fill-opacity="{visitor_text_opacity}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.04em">{visitors_label}</text>\n'
+        f'    <rect id="stat-visitors-bg" x="14" y="275" width="{visitors_bg_w}" height="18" rx="2" fill="{visitor_bg}" fill-opacity="{visitor_bg_opacity}" stroke="{visitor_stroke}" stroke-width="1"/>\n'
+        f'    <rect x="21" y="283" width="3" height="3" fill="{visitor_dot}" shape-rendering="crispEdges"/>\n'
+        f'    <text id="stat-visitors" x="29" y="287.5" fill="{visitor_text}" fill-opacity="{visitor_text_opacity}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.04em">{visitors_label}</text>\n'
         f"  </g>\n\n"
-        f'  <line x1="1" y1="337.5" x2="847" y2="337.5" stroke="{stroke}"/>\n\n'
+        f'  <line x1="1" y1="301.5" x2="847" y2="301.5" stroke="{stroke}"/>\n\n'
         f"  <!-- Identity split -->\n"
-        f'  <line x1="504.5" y1="338" x2="504.5" y2="517" stroke="{stroke}"/>\n\n'
-        f'  <text x="24" y="396" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.03em">ali tanting</text>\n'
-        f'  <text x="24" y="422" fill="{text_secondary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="13">Building web apps, tools, and small indie games.</text>\n\n'
-        f'  <text x="24" y="474" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">HANDLE</text>\n'
-        f'  <text x="92" y="474" fill="{text_primary}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">@a-ldnstntng</text>\n\n'
+        f'  <line x1="504.5" y1="302" x2="504.5" y2="481" stroke="{stroke}"/>\n\n'
+        f'  <text x="24" y="360" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.03em">ali tanting</text>\n'
+        f'  <text x="24" y="386" fill="{text_secondary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="13">Building web apps, tools, and small indie games.</text>\n\n'
+        f'  <text x="24" y="438" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">HANDLE</text>\n'
+        f'  <text x="92" y="438" fill="{text_primary}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">@a-ldnstntng</text>\n\n'
         f"  <!-- 2x2 metrics grid -->\n"
-        f'  <line x1="676.5" y1="338" x2="676.5" y2="517" stroke="{stroke}"/>\n'
-        f'  <line x1="505" y1="427.5" x2="847" y2="427.5" stroke="{stroke}"/>\n\n'
-        f'  <text x="524" y="366" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">REPOSITORIES</text>\n'
-        f'  <text id="stat-repos" x="524" y="399" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">{repos}</text>\n\n'
-        f'  <text x="696" y="366" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">CONTRIBUTIONS</text>\n'
-        f'  <text id="stat-contribs" x="696" y="399" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">{contribs}</text>\n\n'
-        f'  <text x="524" y="456" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">STATUS</text>\n'
-        f'  <text x="524" y="489" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">active</text>\n\n'
-        f'  <text x="696" y="456" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">FOCUS</text>\n'
-        f'  <text x="696" y="489" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">web &amp; games</text>\n'
+        f'  <line x1="676.5" y1="302" x2="676.5" y2="481" stroke="{stroke}"/>\n'
+        f'  <line x1="505" y1="391.5" x2="847" y2="391.5" stroke="{stroke}"/>\n\n'
+        f'  <text x="524" y="330" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">REPOSITORIES</text>\n'
+        f'  <text id="stat-repos" x="524" y="363" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">{repos}</text>\n\n'
+        f'  <text x="696" y="330" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">CONTRIBUTIONS</text>\n'
+        f'  <text id="stat-contribs" x="696" y="363" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">{contribs}</text>\n\n'
+        f'  <text x="524" y="420" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">STATUS</text>\n'
+        f'  <text x="524" y="453" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">active</text>\n\n'
+        f'  <text x="696" y="420" fill="{text_label}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">FOCUS</text>\n'
+        f'  <text x="696" y="453" fill="{text_primary}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="16" font-weight="700">web &amp; games</text>\n'
+        f'  <rect x="0.5" y="0.5" width="{SVG_W - 1}" height="{SVG_H - 1}" rx="2" stroke="{stroke}"/>\n'
         f"</svg>\n"
     )
 
