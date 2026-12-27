@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 from pathlib import Path
@@ -16,12 +17,12 @@ ASSETS = ROOT / "assets"
 def fetch_github_stats(username: str, token: str) -> tuple[int, int]:
     """Query GitHub GraphQL API for repository and contribution counts."""
     query = """
-    query($login: String!) {
+    query($login: String!, $start: DateTime!, $end: DateTime!) {
       user(login: $login) {
-        repositories(privacy: PUBLIC) {
+        repositories(privacy: PUBLIC, ownerAffiliations: [OWNER]) {
           totalCount
         }
-        contributionsCollection {
+        contributionsCollection(from: $start, to: $end) {
           contributionCalendar {
             totalContributions
           }
@@ -29,7 +30,13 @@ def fetch_github_stats(username: str, token: str) -> tuple[int, int]:
       }
     }
     """
-    payload = json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    variables = {
+        "login": username,
+        "start": f"{now.year}-01-01T00:00:00Z",
+        "end": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
